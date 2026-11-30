@@ -1,7 +1,7 @@
 // POST /api/contact — claireyouk.com's contact form. Sends one email as claire@utopiamodels.ai to
 // law@claireyouk.com (an alias of the same inbox) through the Gmail API, with Reply-To set to the visitor.
 // Identity: service account claireyouk-contact@driven-rider-500720-i0 (no project role) whose Workspace
-// domain-wide-delegation grant holds ONLY gmail.send. Key: Vercel env CONTACT_SA_JSON_B64 (source: Infisical
+// domain-wide-delegation grant holds ONLY gmail.send. Key: Worker secret CONTACT_SA_JSON_B64 (source: Infisical
 // fleet-infra CLAIREYOUK_CONTACT_SA_JSON_B64).
 import { createSign } from "node:crypto";
 

@@ -7,5 +7,4 @@ node_modules/
 .open-next/
 out
 *.tsbuildinfo
-.vercel
 .wrangler/

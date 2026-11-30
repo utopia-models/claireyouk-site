@@ -2,7 +2,7 @@
 
 claireyouk.com — Claire Youk's personal site: Political Science at UC Santa Barbara, pre-law.
 
-- **Next.js 16 (App Router) on Vercel**, project `claireyouk-site` (team utopia). Pages are static; `/api/contact` is the one function.
+- **Next.js 16 (App Router) on Cloudflare Workers** via OpenNext (`wrangler.jsonc`, `npm run cf:deploy`). Pages are static; `/api/contact` is the one function.
 - **Facts** live only in `lib/content.ts`, each from Claire's files in `utopia-models/knowledge`
   (`net/work/apply/candidates/claire/ground-truth.yaml`, `net/work/specs/13429-claire-youk-client/`). No phone number or
   street address is published.
@@ -15,5 +15,5 @@ claireyouk.com — Claire Youk's personal site: Political Science at UC Santa Ba
 - **Contact form:** `POST /api/contact` sends one email through the Gmail API **as claire@utopiamodels.ai to
   law@claireyouk.com** (Reply-To = the visitor). Identity: service account
   `claireyouk-contact@driven-rider-500720-i0.iam.gserviceaccount.com` (no project role), whose Workspace domain-wide
-  delegation grant holds only `gmail.send`. Vercel env `CONTACT_SA_JSON_B64` (production + preview, sensitive); source of
+  delegation grant holds only `gmail.send`. Worker secret `CONTACT_SA_JSON_B64` (`wrangler secret put`); source of
   truth Infisical `fleet-infra/CLAIREYOUK_CONTACT_SA_JSON_B64`. Rotate both together.
